@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Adjectives agreement - Interactive Test</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      color: #000000;
+      background-color: #ffffff;
+      margin: 20px;
+    }
+
+    .test-container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .section-num {
+      font-weight: bold;
+      margin: 15px 0 8px 0;
+    }
+
+    .quiz-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #999999;
+      margin-bottom: 20px;
+      background-color: #ffffff;
+    }
+
+    .quiz-table td {
+      border: 1px solid #cccccc;
+      padding: 6px 8px;
+      vertical-align: middle;
+      line-height: 1.6;
+    }
+
+    .instruction-header {
+      background-color: #f4f4f4;
+      color: #0000aa;
+      font-weight: bold;
+      font-style: italic;
+    }
+
+    .question-text {
+      font-weight: bold;
+    }
+
+    .image-cell {
+      width: 110px;
+      text-align: center;
+      vertical-align: middle;
+      background-color: #ffffff;
+    }
+
+    select {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      padding: 1px 4px;
+      border: 1px solid #7f9db9;
+      background-color: #ffffff;
+      margin: 0 2px;
+    }
+
+    /* Grading feedback styles */
+    select.correct {
+      background-color: #d4edda;
+      border-color: #28a745;
+      color: #155724;
+      font-weight: bold;
+    }
+
+    select.incorrect {
+      background-color: #f8d7da;
+      border-color: #dc3545;
+      color: #721c24;
+      font-weight: bold;
+    }
+
+    .correction-hint {
+      color: #155724;
+      font-weight: bold;
+      font-size: 12px;
+      margin-left: 4px;
+      display: none;
+    }
+
+    .controls {
+      margin-top: 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .btn-check {
+      background-color: #e8e8e8;
+      border: 2px outset #cccccc;
+      padding: 6px 14px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
+      color: #000080;
+    }
+
+    .btn-check:active {
+      border-style: inset;
+    }
+
+    .btn-reset {
+      background-color: #f9f9f9;
+      border: 1px solid #999999;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    #score-banner {
+      display: none;
+      padding: 10px 15px;
+      margin-bottom: 15px;
+      border: 1px solid #0000aa;
+      background-color: #eef4ff;
+      font-weight: bold;
+      font-size: 14px;
+      color: #000080;
+    }
+  </style>
+</head>
+<body>
+
+<div class="test-container">
+  <div id="score-banner"></div>
+
+  <!-- SECTION 1 -->
+  <div class="section-num">1.</div>
+  <table class="quiz-table">
+    <tr>
+      <td colspan="2" class="instruction-header">Choose an adjective from the options provided.</td>
+    </tr>
+    <tr>
+      <td class="question-text">
+        C'est le dernier jour avant les vacances.
+        <select data-answer="dernier">
+          <option value=""></option>
+          <option value="avant">avant</option>
+          <option value="donné">vacances</option>
+          <option value="dernier">dernier</option>
+          <option value="idk">I don't know</option>
+        </select>
+        <span class="correction-hint">(dernier)</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="question-text">
+        À la vue du lion Bob est resté calme.
+        <select data-answer="calme">
+          <option value=""></option>
+          <option value="mis">resté</option>
+          <option value="vue">vue</option>
+          <option value="calme">calme</option>
+          <option value="idk">I don't know</option>
+        </select>
+        <span class="correction-hint">(calme)</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="question-text">
+        Luc est fatigué après sa promenade.
+        <select data-answer="fatigué">
+          <option value=""></option>
+          <option value="rentrer">après</option>
+          <option value="fatigué">fatigué</option>
+          <option value="promenade">promenade</option>
+          <option value="idk">I don't know</option>
+        </select>
+        <span class="correction-hint">(fatigué)</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="question-text">
+        Nous passons nos vacances dans un village tranquille.
+        <select data-answer="tranquille">
+          <option value=""></option>
+          <option value="tranquille">tranquille</option>
+          <option value="loin">passons</option>
+          <option value="vacances">vacances</option>
+          <option value="idk">I don't know</option>
+        </select>
+        <span class="correction-hint">(tranquille)</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="question-text">
+        En classe, nous avons lu un splendide poème.
+        <select data-answer="splendide">
+          <option value=""></option>
+          <option value="appris">lu</option>
+          <option value="classe">classe</option>
+          <option value="splendide">splendide</option>
+          <option value="idk">I don't know</option>
+        </select>
+        <span class="correction-hint">(splendide)</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="question-text">
+        Un cow-boy solitaire met de l'ordre dans une ville du Far-West.
+        <select data-answer="solitaire">
+          <option value=""></option>
+          <option value="solitaire">solitaire</option>
+          <option value="ordre">ordre</option>
+          <option value="ville">ville</option>
+          <option value="idk">I don't know</option>
+        </select>
+        <span class="correction-hint">(solitaire)</span>
+      </td>
+    </tr>
+  </table>
+
+  <!-- SECTION 2 -->
+  <div class="section-num">2.</div>
+  <table class="quiz-table">
+    <tr>
+      <td colspan="2" class="instruction-header">Match the endings</td>
+    </tr>
+    <tr>
+      <td class="question-text">
+        Les yaourts parfum<select data-answer="és">
+          <option value=""></option>
+          <option value="ées">ées</option>
+          <option value="és">és</option>
+          <option value="é">é</option>
+          <option value="ée">ée</option>
+          <option value="idk">I don't know</option>
+        </select><span class="correction-hint">(és)</span>.
+      </td>
+    </tr>
+    <tr>
+      <td class="question-text">
+        Une lampe allum<select data-answer="ée">
+          <option value=""></option>
+          <option value="és">és</option>
+          <option value="ées">ées</option>
+          <option value="ée">ée</option>
+          <option value="é">é</option>
+          <option value="idk">I don't know</option>
+        </select><span class="correction-hint">(ée)</span>.
+      </td>
+    </tr>
+    <tr>
+      <td class="question-text">
+        Les pentes raid<select data-answer="es">
+          <option value=""></option>
+          <option value="es">es</option>
+          <option value="e">e</option>
+          <option value="idk">I don't know</option>
+        </select><span class="correction-hint">(es)</span> et escarp<select data-answer="ées">
+          <option value=""></option>
+          <option value="é">é</option>
+          <option value="és">és</option>
+          <option value="ées">ées</option>
+          <option value="ée">ée</option>
+          <option value="idk">I don't know</option>
+        </select><span class="correction-hint">(ées)</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="question-text">
+        Les gross<select data-answer="es">
+          <option value=""></option>
+          <option value="e">e</option>
+          <option value="es">es</option>
+          <option value="idk">I don't know</option>
+        </select><span class="correction-hint">(es)</span> larmes.
+      </td>
+    </tr>
+    <tr>
+      <td class="question-text">
+        La terre détremp<select data-answer="ée">
+          <option value=""></option>
+          <option value="é">é</option>
+          <option value="ées">ées</option>
+          <option value="és">és</option>
+          <option value="ée">ée</option>
+          <option value="idk">I don't know</option>
+        </select><span class="correction-hint">(ée)</span>. Les vieilles murailles crénel<select data-answer="ées">
+          <option value=""></option>
+          <option value="ées">ées</option>
+          <option value="és">és</option>
+          <option value="ée">ée</option>
+          <option value="é">é</option>
+          <option value="idk">I don't know</option>
+        </select><span class="correction-hint">(ées)</span>.
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" class="question-text">
+        Lucie et Chloé sont empatien<select data-answer="tes">
+          <option value=""></option>
+          <option value="te">te</option>
+          <option value="ts">ts</option>
+          <option value="tes">tes</option>
+          <option value="t">t</option>
+          <option value="idk">I don't know</option>
+        </select><span class="correction-hint">(tes)</span>, et emerveill<select data-answer="ées">
+          <option value=""></option>
+          <option value="é">é</option>
+          <option value="ées">ées</option>
+          <option value="ée">ée</option>
+          <option value="és">és</option>
+          <option value="idk">I don't know</option>
+        </select><span class="correction-hint">(ées)</span>.
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" class="question-text">
+        Le bottines roug<select data-answer="es">
+          <option value=""></option>
+          <option value="e">e</option>
+          <option value="es">es</option>
+          <option value="idk">I don't know</option>
+        </select><span class="correction-hint">(es)</span>, une écharpe gris<select data-answer="e">
+          <option value=""></option>
+          <option value="es">es</option>
+          <option value="e">e</option>
+          <option value="idk">I don't know</option>
+        </select><span class="correction-hint">(e)</span> les gants marron<select data-answer="-">
+          <option value=""></option>
+          <option value="-">-</option>
+          <option value="s">s</option>
+          <option value="idk">I don't know</option>
+        </select><span class="correction-hint">(-)</span> Le cake appétissan<select data-answer="t">
+          <option value=""></option>
+          <option value="t">t</option>
+          <option value="te">te</option>
+          <option value="ts">ts</option>
+          <option value="tes">tes</option>
+          <option value="idk">I don't know</option>
+        </select><span class="correction-hint">(t)</span>.
+      </td>
+    </tr>
+  </table>
+
+  <div class="controls">
+    <button type="button" class="btn-check" onclick="checkTest()">CHECK MY TEST &gt;&gt;</button>
+    <button type="button" class="btn-reset" onclick="resetTest()">Reset</button>
+  </div>
+</div>
+
+<script>
+  function checkTest() {
+    const selects = document.querySelectorAll('.quiz-table select');
+    let score = 0;
+    const total = selects.length;
+
+    selects.forEach(select => {
+      const correctAnswer = select.getAttribute('data-answer');
+      const userAnswer = select.value;
+      const hint = select.nextElementSibling;
+
+      select.classList.remove('correct', 'incorrect');
+
+      if (userAnswer === correctAnswer) {
+        score++;
+        select.classList.add('correct');
+        if (hint) hint.style.display = 'none';
+      } else {
+        select.classList.add('incorrect');
+        if (hint) hint.style.display = 'inline';
+      }
+    });
+
+    const banner = document.getElementById('score-banner');
+    const percentage = Math.round((score / total) * 100);
+    banner.textContent = `Your score: ${score} / ${total} (${percentage}%)`;
+    banner.style.display = 'block';
+    banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function resetTest() {
+    const selects = document.querySelectorAll('.quiz-table select');
+    selects.forEach(select => {
+      select.value = '';
+      select.classList.remove('correct', 'incorrect');
+      const hint = select.nextElementSibling;
+      if (hint) hint.style.display = 'none';
+    });
+    document.getElementById('score-banner').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
